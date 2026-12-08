@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 import { motion } from 'framer-motion'
 // @ts-ignore
@@ -32,6 +32,8 @@ import {
   Plug,
   RefreshCw,
   Blocks,
+  Sun,
+  Moon,
 } from 'lucide-react'
 import {
   FaYoutube,
@@ -331,13 +333,67 @@ const certificates = [
   },
 ]
 
+type ThemePreference = 'system' | 'light' | 'dark'
+type Theme = 'light' | 'dark'
+
+const THEME_STORAGE_KEY = 'sumanth-portfolio-theme'
+
+function getSystemTheme(): Theme {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'dark'
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
+
+function getInitialThemePreference(): ThemePreference {
+  if (typeof window === 'undefined') return 'system'
+
+  try {
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme
+  } catch {
+    // If browser storage is unavailable, use the system preference.
+  }
+
+  return 'system'
+}
+
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [themePreference, setThemePreference] = useState<ThemePreference>(getInitialThemePreference)
+  const [theme, setTheme] = useState<Theme>(() => {
+    const preference = getInitialThemePreference()
+    return preference === 'system' ? getSystemTheme() : preference
+  })
+
+  useEffect(() => {
+    if (themePreference !== 'system' || !window.matchMedia) return
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    const updateSystemTheme = (event: MediaQueryListEvent) => {
+      setTheme(event.matches ? 'dark' : 'light')
+    }
+
+    setTheme(mediaQuery.matches ? 'dark' : 'light')
+    mediaQuery.addEventListener('change', updateSystemTheme)
+
+    return () => mediaQuery.removeEventListener('change', updateSystemTheme)
+  }, [themePreference])
+
+  const toggleTheme = () => {
+    const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(nextTheme)
+    setThemePreference(nextTheme)
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+    } catch {
+      // The theme still changes for this visit if storage is unavailable.
+    }
+  }
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
 
   return (
-      <div className="portfolio-shell">
+      <div className="portfolio-shell" data-theme={theme} style={{ colorScheme: theme }}>
         <header className="site-header">
           <nav className="navigation container">
             <a className="brand" href="#home" onClick={closeMobileMenu}>
@@ -356,6 +412,17 @@ function App() {
             <a className="nav-contact" href="#contact">
               Let's Connect <ArrowUpRight size={15} />
             </a>
+
+            <button
+                type="button"
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
 
             <button
                 className="mobile-menu-button"

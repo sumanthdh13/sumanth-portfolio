@@ -2335,3 +2335,583 @@ button:focus-visible {
     font-size: 9px;
   }
 }
+
+/* =====================================================
+   17. THEME SWITCHER & LIGHT MODE
+   Dark mode remains the original design. Light mode overrides
+   the palette and surfaces while preserving the existing layout.
+===================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+.portfolio-shell {
+  --theme-transition: background-color 0.25s ease, color 0.25s ease,
+  border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio-shell[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f8fc;
+  --bg-soft: #edf2f8;
+  --card: #ffffff;
+  --card-hover: #f1f6fb;
+  --border: rgba(51, 65, 85, 0.14);
+  --border-bright: rgba(51, 65, 85, 0.24);
+  --text: #172033;
+  --muted: #526176;
+  --subtle: #718096;
+  --accent: #087f9b;
+  --accent-blue: #2563a8;
+  --accent-soft: rgba(8, 127, 155, 0.09);
+  --success: #16834a;
+  background: #f5f8fc;
+  color: var(--text);
+}
+
+.portfolio-shell[data-theme='light'] ~ body,
+body:has(.portfolio-shell[data-theme='light']) {
+  background: #f5f8fc;
+  color: #172033;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-width: 76px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--border-bright);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: var(--theme-transition), transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible,
+.mobile-menu-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  color: var(--accent);
+}
+
+/* Shared text, surfaces and controls */
+.portfolio-shell[data-theme='light'] .site-header {
+  border-bottom-color: rgba(51, 65, 85, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.portfolio-shell[data-theme='light'] .brand,
+.portfolio-shell[data-theme='light'] .hero-content h1,
+.portfolio-shell[data-theme='light'] .hero-intro strong,
+.portfolio-shell[data-theme='light'] .portrait-caption strong,
+.portfolio-shell[data-theme='light'] .achievement-card > strong,
+.portfolio-shell[data-theme='light'] .achievement-card h3,
+.portfolio-shell[data-theme='light'] .section-heading h2,
+.portfolio-shell[data-theme='light'] .contact-content h2,
+.portfolio-shell[data-theme='light'] .about-content strong,
+.portfolio-shell[data-theme='light'] .skill-card-heading h3,
+.portfolio-shell[data-theme='light'] .experience-company h3,
+.portfolio-shell[data-theme='light'] .experience-card > h4,
+.portfolio-shell[data-theme='light'] .project-card h3,
+.portfolio-shell[data-theme='light'] .project-card h4,
+.portfolio-shell[data-theme='light'] .education-details h3,
+.portfolio-shell[data-theme='light'] .certificate-card h3,
+.portfolio-shell[data-theme='light'] .social-feature-content h3,
+.portfolio-shell[data-theme='light'] .social-link-card h4,
+.portfolio-shell[data-theme='light'] .contact-links strong,
+.portfolio-shell[data-theme='light'] .contact-location strong {
+  color: #172033;
+}
+
+.portfolio-shell[data-theme='light'] .desktop-nav a,
+.portfolio-shell[data-theme='light'] .nav-contact,
+.portfolio-shell[data-theme='light'] .hero-intro,
+.portfolio-shell[data-theme='light'] .hero-socials a,
+.portfolio-shell[data-theme='light'] .hero-location,
+.portfolio-shell[data-theme='light'] .about-content p,
+.portfolio-shell[data-theme='light'] .skill-description,
+.portfolio-shell[data-theme='light'] .experience-list p,
+.portfolio-shell[data-theme='light'] .project-description,
+.portfolio-shell[data-theme='light'] .project-highlights li p,
+.portfolio-shell[data-theme='light'] .education-details > p,
+.portfolio-shell[data-theme='light'] .certificate-card > p,
+.portfolio-shell[data-theme='light'] .contact-content > p:not(.section-eyebrow),
+.portfolio-shell[data-theme='light'] .contact-links small,
+.portfolio-shell[data-theme='light'] .contact-location small,
+.portfolio-shell[data-theme='light'] .social-intro,
+.portfolio-shell[data-theme='light'] .social-feature-content > p,
+.portfolio-shell[data-theme='light'] .social-link-card p,
+.portfolio-shell[data-theme='light'] .footer-content > p {
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .button-secondary {
+  border-color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.8);
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .button-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.portfolio-shell[data-theme='light'] .achievement-section,
+.portfolio-shell[data-theme='light'] .skills-section {
+  border-color: rgba(51, 65, 85, 0.1);
+  background: rgba(232, 239, 247, 0.75);
+}
+
+.portfolio-shell[data-theme='light'] .achievement-card,
+.portfolio-shell[data-theme='light'] .skill-card,
+.portfolio-shell[data-theme='light'] .experience-card,
+.portfolio-shell[data-theme='light'] .project-card,
+.portfolio-shell[data-theme='light'] .education-card,
+.portfolio-shell[data-theme='light'] .certificate-card,
+.portfolio-shell[data-theme='light'] .contact-card,
+.portfolio-shell[data-theme='light'] .social-feature-card,
+.portfolio-shell[data-theme='light'] .social-link-card {
+  border-color: rgba(51, 65, 85, 0.14);
+  background: linear-gradient(145deg, #ffffff, #f7faff);
+  box-shadow: 0 12px 35px rgba(31, 49, 75, 0.06);
+}
+
+.portfolio-shell[data-theme='light'] .achievement-card:hover,
+.portfolio-shell[data-theme='light'] .skill-card:hover,
+.portfolio-shell[data-theme='light'] .project-card:hover,
+.portfolio-shell[data-theme='light'] .education-card:hover,
+.portfolio-shell[data-theme='light'] .certificate-card:hover,
+.portfolio-shell[data-theme='light'] .social-feature-card:hover,
+.portfolio-shell[data-theme='light'] .social-link-card:hover {
+  border-color: rgba(8, 127, 155, 0.35);
+}
+
+.portfolio-shell[data-theme='light'] .tech-tag {
+  border-color: rgba(51, 65, 85, 0.15);
+  background: #edf3f9;
+  color: #334155;
+}
+
+.portfolio-shell[data-theme='light'] .tech-tag:hover {
+  border-color: rgba(8, 127, 155, 0.35);
+  background: rgba(8, 127, 155, 0.07);
+  color: #075b70;
+}
+
+.portfolio-shell[data-theme='light'] .experience-date,
+.portfolio-shell[data-theme='light'] .project-number,
+.portfolio-shell[data-theme='light'] .project-type,
+.portfolio-shell[data-theme='light'] .certificate-type,
+.portfolio-shell[data-theme='light'] .education-meta span {
+  border-color: rgba(51, 65, 85, 0.15);
+  background: #edf3f9;
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .employment-documents,
+.portfolio-shell[data-theme='light'] .exploring-card {
+  border-color: rgba(51, 65, 85, 0.14);
+  background: #f0f5fa;
+}
+
+.portfolio-shell[data-theme='light'] .employment-document-info h4,
+.portfolio-shell[data-theme='light'] .employment-document-link,
+.portfolio-shell[data-theme='light'] .certificate-actions .certificate-view,
+.portfolio-shell[data-theme='light'] .education-document-link,
+.portfolio-shell[data-theme='light'] .back-to-top {
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .employment-document-info p,
+.portfolio-shell[data-theme='light'] .certificate-note,
+.portfolio-shell[data-theme='light'] .project-disclaimer,
+.portfolio-shell[data-theme='light'] .subsection-label,
+.portfolio-shell[data-theme='light'] .exploring-label {
+  color: #64748b;
+}
+
+.portfolio-shell[data-theme='light'] .mobile-nav {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.portfolio-shell[data-theme='light'] .mobile-nav a {
+  border-color: rgba(51, 65, 85, 0.1);
+  color: #334155;
+}
+
+.portfolio-shell[data-theme='light'] .mobile-menu-button {
+  border-color: var(--border);
+  background: #ffffff;
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .site-footer {
+  border-top-color: rgba(51, 65, 85, 0.12);
+  background: #eaf0f7;
+}
+
+/* Hero-specific surfaces. Keep the portrait image and its mask untouched. */
+.portfolio-shell[data-theme='light'] .portrait-card {
+  border-color: rgba(8, 127, 155, 0.18);
+  background: linear-gradient(145deg, #e7f0f7, #dce8f2);
+  box-shadow: 0 24px 70px rgba(31, 49, 75, 0.12);
+}
+
+.portfolio-shell[data-theme='light'] .portrait-frame {
+  background:
+          radial-gradient(ellipse at center, rgba(8, 127, 155, 0.12), transparent 65%),
+          linear-gradient(145deg, #eaf2f8, #dce8f2);
+}
+
+.portfolio-shell[data-theme='light'] .portrait-caption strong {
+  color: #172033;
+}
+
+.portfolio-shell[data-theme='light'] .code-card {
+  border-color: rgba(51, 65, 85, 0.2);
+  background: #172235;
+}
+
+.portfolio-shell[data-theme='light'] .exploring-tags span {
+  border-color: rgba(8, 127, 155, 0.18);
+  background: rgba(8, 127, 155, 0.07);
+  color: #24566a;
+}
+
+.portfolio-shell[data-theme='light'] .availability {
+  border-color: rgba(22, 131, 74, 0.2);
+  background: rgba(22, 131, 74, 0.07);
+  color: #17633d;
+}
+
+.portfolio-shell[data-theme='light'] .portrait-status {
+  color: #17633d;
+}
+
+.portfolio-shell[data-theme='light'] .button-primary {
+  background: #087f9b;
+  color: #ffffff;
+}
+
+.portfolio-shell[data-theme='light'] .button-primary:hover {
+  background: #06677e;
+}
+
+.portfolio-shell[data-theme='light'] .social-youtube-visual {
+  background: linear-gradient(145deg, #e9f0f7, #dce8f2);
+}
+
+.portfolio-shell[data-theme='light'] .social-youtube-brand-text span {
+  color: #172033;
+}
+
+.portfolio-shell[data-theme='light'] .social-youtube-brand-text small {
+  color: #526176;
+}
+
+/* Smooth theme changes without affecting the portrait's image treatment. */
+.portfolio-shell,
+.portfolio-shell .site-header,
+.portfolio-shell .achievement-card,
+.portfolio-shell .skill-card,
+.portfolio-shell .experience-card,
+.portfolio-shell .project-card,
+.portfolio-shell .education-card,
+.portfolio-shell .certificate-card,
+.portfolio-shell .contact-card,
+.portfolio-shell .social-feature-card,
+.portfolio-shell .social-link-card,
+.portfolio-shell .tech-tag,
+.portfolio-shell .theme-toggle {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+@media (max-width: 760px) {
+  .theme-toggle {
+    min-width: 40px;
+    width: 40px;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-shell,
+  .portfolio-shell * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================================
+   19. LIGHT THEME FIX â€” PROJECTS & CERTIFICATIONS
+   Scoped to these two sections; dark mode remains unchanged.
+===================================================== */
+
+.portfolio-shell[data-theme='light'] .projects-section {
+  background: #f5f8fc;
+  border-top-color: rgba(51, 65, 85, 0.10);
+  border-bottom-color: rgba(51, 65, 85, 0.10);
+}
+
+.portfolio-shell[data-theme='light'] .project-card,
+.portfolio-shell[data-theme='light'] .certificate-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ed;
+  box-shadow: 0 8px 24px rgba(31, 49, 75, 0.055);
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .project-card:hover,
+.portfolio-shell[data-theme='light'] .certificate-card:hover {
+  background: #ffffff;
+  border-color: rgba(8, 127, 155, 0.38);
+  box-shadow: 0 12px 30px rgba(31, 49, 75, 0.09);
+}
+
+.portfolio-shell[data-theme='light'] .project-card h3,
+.portfolio-shell[data-theme='light'] .certificate-card h3 {
+  color: #172033;
+}
+
+.portfolio-shell[data-theme='light'] .project-card h4 {
+  color: #087f9b;
+}
+
+.portfolio-shell[data-theme='light'] .project-description,
+.portfolio-shell[data-theme='light'] .project-highlights li p,
+.portfolio-shell[data-theme='light'] .certificate-card > p {
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .project-number,
+.portfolio-shell[data-theme='light'] .project-type,
+.portfolio-shell[data-theme='light'] .certificate-type {
+  background: #edf3f9;
+  border-color: #d7e0eb;
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .project-card .subsection-label,
+.portfolio-shell[data-theme='light'] .certificate-note {
+  color: #64748b;
+}
+
+.portfolio-shell[data-theme='light'] .project-card .tech-tag {
+  background: #edf3f9;
+  border-color: #d7e0eb;
+  color: #334155;
+}
+
+.portfolio-shell[data-theme='light'] .certificate-actions .certificate-view {
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .certificate-actions .certificate-download {
+  color: #087f9b;
+  border-color: #cbd5e1;
+}
+
+/* =====================================================
+   20. CERTIFICATIONS SECTION â€” LIGHT THEME CORRECTION
+   Match the visual treatment used by the Projects section.
+===================================================== */
+
+.portfolio-shell[data-theme='light'] .certificates-section {
+  background: #f5f8fc;
+  border-top: 1px solid rgba(51, 65, 85, 0.10);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.10);
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .section-heading h2 {
+  color: #172033;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .section-heading p,
+.portfolio-shell[data-theme='light'] .certificates-section .section-heading .section-description {
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ed;
+  box-shadow: 0 8px 24px rgba(31, 49, 75, 0.055);
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-card:hover {
+  background: #ffffff;
+  border-color: rgba(8, 127, 155, 0.38);
+  box-shadow: 0 12px 30px rgba(31, 49, 75, 0.09);
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-icon {
+  background: #e7f3f7;
+  border-color: #c5e3eb;
+  color: #087f9b;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-type {
+  background: #edf3f9;
+  border-color: #d7e0eb;
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-card h3 {
+  color: #172033;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-card > p,
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-note {
+  color: #526176;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-actions .certificate-view {
+  background: #edf3f9;
+  border-color: #d7e0eb;
+  color: #263449;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-actions .certificate-download {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #087f9b;
+}
+
+.portfolio-shell[data-theme='light'] .certificates-section .certificate-actions a:hover {
+  border-color: #087f9b;
+  color: #06677e;
+}
+
+/* =====================================================
+   21. CONTACT LINKS â€” LIGHT THEME VISUAL REFINEMENT
+   Clean individual cards with subtle accent colours.
+===================================================== */
+
+.portfolio-shell[data-theme='light'] .contact-links > a,
+.portfolio-shell[data-theme='light'] .contact-links .contact-location {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e1e8f0;
+  border-radius: 13px;
+  background: linear-gradient(115deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 4px 14px rgba(35, 55, 80, 0.045);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.portfolio-shell[data-theme='light'] .contact-links > a::before,
+.portfolio-shell[data-theme='light'] .contact-links .contact-location::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 13px 0 0 13px;
+  background: #0d8ca5;
+  content: '';
+}
+
+.portfolio-shell[data-theme='light'] .contact-links > a:hover {
+  transform: translateY(-2px);
+  border-color: #b9dce5;
+  background: #ffffff;
+  box-shadow: 0 9px 22px rgba(35, 55, 80, 0.09);
+}
+
+.portfolio-shell[data-theme='light'] .contact-links > a > span,
+.portfolio-shell[data-theme='light'] .contact-location > span {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dcecf1;
+  border-radius: 11px;
+  background: #eaf6f8;
+  color: #087f9b;
+}
+
+.portfolio-shell[data-theme='light'] .contact-links small,
+.portfolio-shell[data-theme='light'] .contact-location small {
+  color: #718096;
+}
+
+.portfolio-shell[data-theme='light'] .contact-links strong,
+.portfolio-shell[data-theme='light'] .contact-location strong {
+  color: #1e293b;
+}
+
+.portfolio-shell[data-theme='light'] .contact-links > a > svg {
+  color: #8a9bb0;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.portfolio-shell[data-theme='light'] .contact-links > a:hover > svg {
+  transform: translate(2px, -2px);
+  color: #087f9b;
+}
+
+/* LinkedIn â€” soft blue */
+.portfolio-shell[data-theme='light'] .contact-links > a:nth-child(3)::before {
+  background: #3978c6;
+}
+.portfolio-shell[data-theme='light'] .contact-links > a:nth-child(3) > span {
+  border-color: #d9e7f8;
+  background: #edf4ff;
+  color: #3978c6;
+}
+
+/* GitHub â€” cool slate */
+.portfolio-shell[data-theme='light'] .contact-links > a:nth-child(4)::before {
+  background: #64748b;
+}
+.portfolio-shell[data-theme='light'] .contact-links > a:nth-child(4) > span {
+  border-color: #e0e6ed;
+  background: #f1f4f8;
+  color: #475569;
+}
+
+/* LeetCode â€” warm amber */
+.portfolio-shell[data-theme='light'] .contact-links > a:nth-child(5)::before {
+  background: #d28a28;
+}
+.portfolio-shell[data-theme='light'] .contact-links > a:nth-child(5) > span {
+  border-color: #f1e4ce;
+  background: #fff7e9;
+  color: #b7791f;
+}
+
+/* Location â€” muted green */
+.portfolio-shell[data-theme='light'] .contact-location::before {
+  background: #3b9675;
+}
+.portfolio-shell[data-theme='light'] .contact-location > span {
+  border-color: #d9eee5;
+  background: #edf8f2;
+  color: #27815f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-shell[data-theme='light'] .contact-links > a,
+  .portfolio-shell[data-theme='light'] .contact-links > a > svg {
+    transition: none;
+  }
+}
